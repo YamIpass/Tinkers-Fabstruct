@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — fix a startup crash next to Alex's Mobs
+
+- Fixed a `NullPointerException` (`Cannot assign field "field_17562" because "block" is null`) thrown
+  from the mod's `BlockItem` constructor hook when another mod builds a `BlockItem` subclass with a
+  `null` block. Alex's Mobs does exactly that for a few items (`AMBlockItem` → `ItemStinkBottle`), so
+  the whole game failed during the mod-loading `main` entrypoint.
+- The hook now skips the back-link when the block is `null`; blocks from other mods behave as before.
+- No gameplay or recipe changes, saves stay compatible.
+
 ## 0.3.0 — JEI integration
 
 Third public build. The port had no JEI plugin at all, so JEI only ever showed the mod's items

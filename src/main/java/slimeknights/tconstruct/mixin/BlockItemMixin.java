@@ -18,6 +18,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BlockItemMixin {
   @Inject(method = "<init>", at = @At("RETURN"))
   private void tconstruct$linkBlock(Block block, Item.Properties properties, CallbackInfo callback) {
+    // some mods construct their BlockItem subclass with a null block (Alex's Mobs does for a few
+    // decorative items), and dereferencing it here would kill the whole mod at entrypoint time
+    if (block == null) {
+      return;
+    }
     block.item = (BlockItem) (Object) this;
   }
 }
